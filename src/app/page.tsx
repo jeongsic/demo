@@ -18,9 +18,10 @@ export default function Home() {
     try {
       const res = await fetch('/api/notebooks');
       const data = await res.json();
-      setNotebooks(data.notebooks);
-      if (data.notebooks.length > 0) {
-        setSelectedNotebook((prev) => prev ?? data.notebooks[0].id);
+      const notebooks = data.notebooks ?? [];
+      setNotebooks(notebooks);
+      if (notebooks.length > 0) {
+        setSelectedNotebook((prev) => prev ?? notebooks[0].id);
       }
     } catch (err) {
       console.error('노트북 로드 실패:', err);
@@ -36,7 +37,7 @@ export default function Home() {
 
       const res = await fetch(`/api/notes?${params.toString()}`);
       const data = await res.json();
-      const fetched: Note[] = data.notes;
+      const fetched: Note[] = data.notes ?? [];
 
       setNotes(fetched);
       setSelectedNote((prev) => {
