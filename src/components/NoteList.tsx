@@ -46,7 +46,7 @@ export default function NoteList({
 
   return (
     <div
-      className="w-72 bg-white border-r border-gray-200 flex flex-col h-full flex-shrink-0"
+      className="w-full md:w-72 bg-white border-r border-gray-200 flex flex-col h-full md:flex-shrink-0"
       onClick={() => setContextMenu(null)}
     >
       {/* 헤더 */}

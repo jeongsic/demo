@@ -10,6 +10,7 @@ import { Note } from '@/lib/types';
 interface NoteEditorProps {
   note: Note | null;
   onUpdate: (noteId: string, updates: Partial<Note>) => void;
+  onBack?: () => void;
 }
 
 function ToolbarBtn({
@@ -42,7 +43,7 @@ function Divider() {
   return <div className="w-px h-4 bg-gray-200 mx-0.5 self-center flex-shrink-0" />;
 }
 
-export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
+export default function NoteEditor({ note, onUpdate, onBack }: NoteEditorProps) {
   const [title, setTitle] = useState(note?.title ?? '');
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'unsaved'>('saved');
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -117,15 +118,32 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
     }
   };
 
+  const mobileBackBtn = onBack ? (
+    <div className="md:hidden flex items-center px-4 py-2 border-b border-gray-100 flex-shrink-0">
+      <button
+        onClick={onBack}
+        className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+      >
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+        </svg>
+        목록
+      </button>
+    </div>
+  ) : null;
+
   if (!note) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-white">
-        <div className="text-center">
-          <svg className="w-16 h-16 mx-auto mb-3 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          <p className="text-sm text-gray-400">노트를 선택하거나</p>
-          <p className="text-sm text-gray-400">새 노트를 만드세요</p>
+      <div className="flex-1 flex flex-col bg-white overflow-hidden">
+        {mobileBackBtn}
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <svg className="w-16 h-16 mx-auto mb-3 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <p className="text-sm text-gray-400">노트를 선택하거나</p>
+            <p className="text-sm text-gray-400">새 노트를 만드세요</p>
+          </div>
         </div>
       </div>
     );
@@ -133,6 +151,7 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
 
   return (
     <div className="flex-1 flex flex-col bg-white overflow-hidden min-w-0">
+      {mobileBackBtn}
       {/* 제목 + 저장 상태 */}
       <div className="px-8 pt-6 pb-3 border-b border-gray-100 flex-shrink-0">
         <div className="flex items-center justify-between gap-4">

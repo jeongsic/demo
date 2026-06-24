@@ -11,6 +11,7 @@ interface SidebarProps {
   onCreateNotebook: (name: string) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onOpenGlobalSearch?: () => void;
 }
 
 export default function Sidebar({
@@ -21,6 +22,7 @@ export default function Sidebar({
   onCreateNotebook,
   searchQuery,
   onSearchChange,
+  onOpenGlobalSearch,
 }: SidebarProps) {
   const [isCreatingNotebook, setIsCreatingNotebook] = useState(false);
   const [newNotebookName, setNewNotebookName] = useState('');
@@ -73,6 +75,22 @@ export default function Sidebar({
           />
         </div>
       </div>
+
+      {/* 전체 검색 버튼 */}
+      {onOpenGlobalSearch && (
+        <div className="px-3 pb-2">
+          <button
+            onClick={onOpenGlobalSearch}
+            className="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-gray-500 hover:bg-white/10 hover:text-gray-300 transition-colors"
+          >
+            <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0" />
+            </svg>
+            전체 검색
+            <span className="ml-auto text-[10px] bg-white/10 px-1.5 py-0.5 rounded tracking-wide">Ctrl K</span>
+          </button>
+        </div>
+      )}
 
       {/* 네비게이션 */}
       <nav className="flex-1 overflow-y-auto px-2 pb-2">
